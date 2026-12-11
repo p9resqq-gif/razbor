@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ru">
 <head>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self'; frame-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self'; frame-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,171 +9,132 @@
 <meta name="description" content="Пришлите ссылку на объявление или карточку — завтра получите разбор: что отталкивает клиентов и что исправить первым. Бесплатно. Санкт-Петербург.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;0,7..72,700;1,7..72,400;1,7..72,600&family=Golos+Text:wght@400;500;600&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
-<style>
-:root{--paper:#fbfaf6;--ink:#151413;--soft:#5f5a52;--rule:#e4e0d6;--pen:#cf3318;--ok:#2d7a4d;--serif:'Literata',Georgia,'Times New Roman',serif;--sans:'Golos Text',system-ui,'Segoe UI',Arial,sans-serif;--hand:'Caveat','Comic Sans MS',cursive}
-*{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
-a{color:inherit}
-.w{max-width:1120px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
-.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:22px;flex-wrap:wrap}
-.name{font:italic 600 24px/1 var(--serif);text-decoration:none}
-.top nav{display:flex;gap:22px;align-items:center;font-size:15px}
-.top nav a{text-decoration:none}
-.top nav a.ph{font-weight:600}
-.b{display:inline-block;background:var(--ink);color:var(--paper);text-decoration:none;font:600 17px/1 var(--sans);padding:18px 26px;border-radius:6px}
-.b:hover{background:#000}
-
-.hero{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;padding-block:56px 110px}
-.hero h1{font:600 clamp(42px,5.6vw,72px)/1.02 var(--serif);letter-spacing:-.025em;margin:0 0 26px;text-wrap:balance}
-.hero h1 i{font-weight:400;color:var(--soft)}
-.hero p{font-size:19px;color:#36332e;max-width:30em;margin:0 0 32px}
-.alt{display:block;margin-top:16px;color:var(--soft);font-size:15px}
-.alt a{font-weight:600;color:var(--ink)}
-
-.lst{position:relative;max-width:440px;justify-self:center;width:100%}
-.card{background:#fff;border-radius:14px;box-shadow:0 1px 2px rgba(0,0,0,.06),0 24px 48px -24px rgba(40,30,10,.28);overflow:hidden;font-family:Arial,Helvetica,sans-serif}
-.card img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
-.card .in{padding:16px 18px 18px;position:relative}
-.card .t{font-size:19px;font-weight:700;margin:0 0 6px}
-.card .p{font-size:24px;font-weight:700;margin:0 0 8px}
-.card .m{font-size:14px;color:#8a8780}
-.card .m b{color:#151413}
-.note{position:absolute;font:700 25px/1.05 var(--hand);color:var(--pen)}
-.note.ok{color:var(--ok)}
-.circ{position:absolute;pointer-events:none}
-.n1{right:-14px;top:-30px;transform:rotate(4deg);background:var(--paper);padding:0 6px}
-.n2{right:-22px;bottom:62px;transform:rotate(-6deg);text-align:right}
-.n3{left:0;bottom:-74px;transform:rotate(-2deg)}
-
-section{padding-block:88px;border-top:1px solid var(--rule)}
-.sec{display:grid;grid-template-columns:300px 1fr;gap:56px}
-.sec h2{font:600 34px/1.12 var(--serif);letter-spacing:-.015em;margin:0;text-wrap:balance}
-.sec .aside{color:var(--soft);font-size:15.5px;margin-top:14px}
-.sheet{background:#fff;border:1px solid var(--rule);padding:44px 56px 40px 52px;position:relative;min-width:0;box-shadow:0 30px 50px -40px rgba(40,30,10,.35)}
-.sheet .hd{font:italic 400 15px var(--serif);color:var(--soft);margin-bottom:6px}
-.sheet h3{font:600 24px/1.25 var(--serif);margin:0 0 22px}
-.sheet ol{margin:0;padding-left:26px;font:400 18px/1.55 var(--serif)}
-.sheet li{margin:0 0 16px;padding-left:6px;position:relative}
-.sheet li b{font-weight:600}
-.sheet .mg{position:absolute;right:-150px;top:-6px;font:700 26px/1 var(--hand);color:var(--pen);transform:rotate(-8deg)}
-.sheet .sig{margin-top:22px;font:italic 400 16px var(--serif);color:var(--soft)}
-
-.why{font:400 22px/1.5 var(--serif);max-width:34em;margin:0}
-
-.menu{list-style:none;margin:0;padding:0;max-width:680px}
-.menu li{display:flex;align-items:baseline;gap:12px;padding:16px 0;border-bottom:1px solid var(--rule)}
-.menu .what{font:600 19px var(--serif);min-width:0}
-.menu .what small{display:block;font:400 14.5px/1.45 var(--sans);color:var(--soft);margin-top:4px;max-width:30em}
-.menu .dots{flex:1;border-bottom:2px dotted #c9c3b6;transform:translateY(-5px);min-width:20px}
-.menu .pr{font:600 19px var(--serif);white-space:nowrap}
-.menu li.free .pr{color:var(--ok)}
-.fine{margin-top:20px;color:var(--soft);font-size:15.5px}
-
-.end{background:var(--ink);color:var(--paper);border-top:0;padding-block:100px}
-.end h2{font:600 clamp(36px,4.6vw,58px)/1.05 var(--serif);letter-spacing:-.02em;margin:0 0 20px;max-width:14em;text-wrap:balance}
-.end p{color:#bdb7ab;font-size:18px;margin:0 0 34px;max-width:32em}
-.end .b{background:var(--paper);color:var(--ink)}
-.end .big{display:block;margin-top:28px;font:400 30px var(--serif);text-decoration:none;color:var(--paper)}
-footer{padding-block:26px;font-size:14px;color:var(--soft)}
-
-@media (max-width:900px){
- .hero,.sec{grid-template-columns:1fr;gap:40px}
- .hero{padding-block:24px 110px}
- .sheet{padding:30px 22px}
- .sheet .mg{position:static;display:inline-block;margin-left:8px;font-size:22px}
- section{padding-block:64px}
- .top nav .hide{display:none}
- .n1{right:4px;top:-34px;font-size:22px}
- .n2{right:2px;bottom:64px;font-size:21px}
- .n3{font-size:21px}
- .lst{max-width:100%}
-}
-html,body{overflow-x:clip}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400;1,7..72,600&family=Golos+Text:wght@400;500;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="main.js" defer></script>
 </head>
 <body>
-<div class="w top">
+<header class="w top">
  <a class="name" href="#">Без потерь</a>
- <nav><a class="hide" href="#razbor">Пример</a><a class="hide" href="#ceny">Цены</a><a class="ph" href="tel:+79117229365">+7 911 722-93-65</a></nav>
-</div>
+ <nav><a class="hide" href="#kak">Как это работает</a><a class="hide" href="#ceny">Цены</a><a class="ph" href="tel:+79117229365">+7 911 722-93-65</a></nav>
+</header>
 
 <main>
 <div class="w hero">
- <div>
-  <h1>Ваше объявление видят. <i>Но не пишут.</i></h1>
-  <p>Пришлите ссылку на объявление на Авито или карточку в 2ГИС и Яндекс Картах. На следующий день получите разбор: что именно отталкивает клиентов и что исправить первым. Это бесплатно.</p>
-  <a class="b" href="https://t.me/+79117229365" target="_blank" rel="noopener">Прислать ссылку в Telegram</a>
-  <span class="alt">или позвоните: <a href="tel:+79117229365">+7 911 722-93-65</a></span>
+ <div class="hero-txt">
+  <h1><span class="ln"><span>Ваше объявление</span></span> <span class="ln"><span>видят.</span></span> <span class="ln"><span><i>Но не пишут.</i></span></span></h1>
+  <p class="up" style="--d:.55s">Пришлите ссылку на объявление на Авито или карточку в 2ГИС и Яндекс Картах. На следующий день получите разбор: что отталкивает клиентов и что исправить первым. Бесплатно.</p>
+  <div class="up" style="--d:.7s">
+   <a class="b" href="https://t.me/+79117229365" target="_blank" rel="noopener">Прислать ссылку в Telegram <span class="arr">→</span></a>
+   <span class="alt">или позвоните: <a href="tel:+79117229365">+7 911 722-93-65</a></span>
+  </div>
  </div>
 
- <div class="lst" aria-label="Пример объявления с пометками">
+ <div class="lst pop" aria-label="Пример объявления с пометками">
   <div class="card">
    <img src="img/listing.jpg" alt="Фото работы: мойка красного автомобиля" width="720" height="540">
    <div class="in">
     <div class="t">Детейлинг</div>
     <div class="p">Цена договорная</div>
     <div class="m">★ <b>5,0</b> · 3 отзыва · отвечает в течение дня</div>
-    <svg class="circ" style="left:6px;top:36px;width:236px;height:54px" viewBox="0 0 236 54" fill="none" aria-hidden="true"><path d="M16 30C14 10 80 4 140 6c58 2 88 10 86 24-3 16-70 21-128 19C42 47 12 44 16 27" stroke="#cf3318" stroke-width="3" stroke-linecap="round"/></svg>
-    <svg class="circ" style="left:56px;top:96px;width:250px;height:14px" viewBox="0 0 250 14" fill="none" aria-hidden="true"><path d="M3 9c50-4 150-7 244-3" stroke="#cf3318" stroke-width="3" stroke-linecap="round"/></svg>
+    <svg class="circ draw" style="left:6px;top:36px;width:236px;height:54px;--d:1.3s" viewBox="0 0 236 54" fill="none" aria-hidden="true"><path pathLength="1" d="M16 30C14 10 80 4 140 6c58 2 88 10 86 24-3 16-70 21-128 19C42 47 12 44 16 27"/></svg>
+    <svg class="circ draw" style="left:56px;top:96px;width:250px;height:14px;--d:1.9s" viewBox="0 0 250 14" fill="none" aria-hidden="true"><path pathLength="1" d="M3 9c50-4 150-7 244-3"/></svg>
    </div>
   </div>
-  <span class="note ok n1">фото — отлично, оставить</span>
-  <span class="note n2">цена? уходят,<br>не спросив</span>
-  <span class="note n3">3 отзыва и ответ «в течение дня» —<br>клиент уже записался к соседям</span>
+  <span class="note ok n1 ink" style="--d:1.0s">фото — отлично, оставить</span>
+  <span class="note n2 ink" style="--d:1.6s">цена? уходят,<br>не спросив</span>
+  <span class="note n3 ink" style="--d:2.2s">3 отзыва и ответ «в течение дня» —<br>клиент уже записался к соседям</span>
  </div>
 </div>
 
-<section id="razbor"><div class="w sec">
- <div>
+<div class="ticker" aria-hidden="true"><div class="tk">
+ <span>автосервисы</span><span>детейлинг</span><span>натяжные потолки</span><span>окна</span><span>кухни на заказ</span><span>ремонт квартир</span><span>клининг</span><span>салоны красоты</span><span>частные мастера</span>
+ <span>автосервисы</span><span>детейлинг</span><span>натяжные потолки</span><span>окна</span><span>кухни на заказ</span><span>ремонт квартир</span><span>клининг</span><span>салоны красоты</span><span>частные мастера</span>
+</div></div>
+
+<section id="kak" class="story">
+ <div class="stage">
+  <div class="w stage-in">
+   <div class="steps">
+    <div class="kicker">что меняем — крутите вниз ↓</div>
+    <ol>
+     <li class="st on"><span class="num">01</span><b>Цена вместо «договорной»</b><span>Люди не спрашивают «сколько» — просто листают дальше. Цифра «от» сразу цепляет своих клиентов.</span></li>
+     <li class="st"><span class="num">02</span><b>Заголовок, который продаёт</b><span>«Детейлинг» ни о чём. «Полировка кузова за 1 день, гарантия» — уже повод нажать.</span></li>
+     <li class="st"><span class="num">03</span><b>Отзывы, которые копятся сами</b><span>Табличка с QR и NFC у кассы и сообщение после услуги. Без накруток — довольные клиенты просто доходят до кнопки.</span></li>
+     <li class="st"><span class="num">04</span><b>Ответ за минуты, а не за день</b><span>Автоответ присылает цены и записывает, пока мастер занят машиной.</span></li>
+    </ol>
+   </div>
+
+   <div class="phone" aria-hidden="true">
+    <div class="ph-bar"><span></span></div>
+    <div class="ph-scr">
+     <div class="ph-img"><img src="img/listing.jpg" alt="" width="720" height="540"></div>
+     <div class="ph-body">
+      <div class="sw" data-on="1"><span class="s1">Детейлинг</span><span class="s2">Полировка кузова за 1 день, гарантия</span></div>
+      <div class="sw big" data-on="0"><span class="s1">Цена договорная</span><span class="s2">от 4 500 ₽</span></div>
+      <div class="row"><span class="star">★</span> <b>5,0</b> · <b class="cnt">3</b> <span class="rv">отзыва</span></div>
+      <div class="sw small" data-on="3"><span class="s1">отвечает в течение дня</span><span class="s2 ok">● отвечает около 5 минут</span></div>
+      <div class="btns"><span>Написать</span><span>Позвонить</span></div>
+     </div>
+    </div>
+    <div class="meter">
+     <div class="ml">сообщений в неделю</div>
+     <div class="mbar"><i></i></div>
+     <div class="mv"><b class="mcnt">2</b></div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="razbor" class="plain"><div class="w sec">
+ <div class="rv-up">
   <h2>Так выглядит разбор</h2>
   <p class="aside">Обычный текст, без презентаций. 5–7 пунктов по порядку важности. Половину можно поправить самому за вечер.</p>
  </div>
- <div class="sheet">
+ <div class="sheet rv-up">
   <div class="hd">Пример · студия детейлинга, 2ГИС и Авито</div>
   <h3>Где теряются заявки и что делать</h3>
   <ol>
-   <li><b>Цены нет ни в одном объявлении.</b> Люди не пишут «сколько стоит» — просто листают дальше. Поставьте «от» хотя бы на три главные услуги. <span class="mg">главное!</span></li>
-   <li><b>Заголовок «Детейлинг» ни о чём.</b> В выдаче рядом «Полировка кузова за 1 день, гарантия». Ваш проигрывает ещё до клика.</li>
-   <li><b>3 отзыва при рейтинге 5,0.</b> У соседей по 80–150. Табличка с QR у кассы и сообщение после услуги — отзывы пойдут сами, без накруток.</li>
-   <li><b>Ответ на сообщения через несколько часов.</b> За это время клиент успевает договориться с другими. Нужен автоответ с ценами и записью.</li>
-   <li><b>В 2ГИС первое фото — фасад здания.</b> Поставьте первыми работы «до / после», фасад — в конец.</li>
+   <li class="rv-li"><b>Цены нет ни в одном объявлении.</b> Поставьте «от» хотя бы на три главные услуги. <span class="mg">главное!</span></li>
+   <li class="rv-li"><b>Заголовок «Детейлинг» ни о чём.</b> Рядом в выдаче «Полировка кузова за 1 день, гарантия» — ваш проигрывает ещё до клика.</li>
+   <li class="rv-li"><b>3 отзыва при рейтинге 5,0.</b> У соседей по 80–150. QR у кассы и сообщение после услуги.</li>
+   <li class="rv-li"><b>Ответ через несколько часов.</b> Клиент за это время договорился с другими. Нужен автоответ.</li>
+   <li class="rv-li"><b>В 2ГИС первое фото — фасад.</b> Первыми — работы «до / после», фасад в конец.</li>
   </ol>
   <div class="sig">…и ещё два пункта про часы работы и ответы на старые отзывы.</div>
  </div>
 </div></section>
 
-<section><div class="w sec">
- <div><h2>Почему бесплатно</h2></div>
- <p class="why">Разбор — это способ познакомиться. Вы сразу видите, понимаю ли я ваш бизнес. Если всё и так хорошо — так и скажу. Если захотите, чтобы я сам всё исправил, — цены ниже, без абонентских плат и договоров на год.</p>
+<section class="say"><div class="w">
+ <p class="words">Разбор — это способ познакомиться. Вы сразу видите, понимаю ли я ваш бизнес. Если всё и так хорошо — так и скажу. Если захотите, чтобы исправил я — цены ниже, без абонентских плат и договоров на год.</p>
 </div></section>
 
-<section id="ceny"><div class="w sec">
- <div>
+<section id="ceny" class="plain"><div class="w sec">
+ <div class="rv-up">
   <h2>Цены</h2>
   <p class="aside">Первым трём клиентам — половина цены в обмен на честный отзыв.</p>
  </div>
- <div>
-  <ul class="menu">
-   <li class="free"><span class="what">Разбор объявления или карточки<small>5–7 пунктов на следующий день</small></span><span class="dots"></span><span class="pr">бесплатно</span></li>
-   <li><span class="what">Набор для отзывов<small>табличка с QR и NFC у кассы, ссылка сразу на отзыв, текст для администратора и сообщение клиенту после услуги</small></span><span class="dots"></span><span class="pr">3 000 ₽</span></li>
-   <li><span class="what">Карточка в 2ГИС и Яндекс Картах<small>фото, цены, описание, ответы на отзывы</small></span><span class="dots"></span><span class="pr">4 000 ₽</span></li>
-   <li><span class="what">Упаковка объявлений на Авито<small>заголовки, фото, тексты и цены</small></span><span class="dots"></span><span class="pr">6 000 ₽</span></li>
-   <li><span class="what">Автоответ на заявки<small>отвечает за секунды, присылает цены, записывает клиента</small></span><span class="dots"></span><span class="pr">10 000 ₽</span></li>
-   <li><span class="what">Сайт-визитка<small>работы, цены, кнопки связи, свой домен</small></span><span class="dots"></span><span class="pr">12 000 ₽</span></li>
-  </ul>
-  <p class="fine">Работаю с небольшими бизнесами Петербурга: автосервисы и детейлинг, потолки, окна, мебель на заказ, ремонт, клининг, салоны и частные мастера.</p>
- </div>
+ <ul class="menu">
+  <li class="free rv-li"><span class="what">Разбор объявления или карточки<small>5–7 пунктов на следующий день</small></span><span class="dots"></span><span class="pr">бесплатно</span></li>
+  <li class="rv-li"><span class="what">Набор для отзывов<small>табличка с QR и NFC, ссылка сразу на отзыв, сообщение клиенту после услуги</small></span><span class="dots"></span><span class="pr">3 000 ₽</span></li>
+  <li class="rv-li"><span class="what">Карточка в 2ГИС и Яндекс Картах<small>фото, цены, описание, ответы на отзывы</small></span><span class="dots"></span><span class="pr">4 000 ₽</span></li>
+  <li class="rv-li"><span class="what">Упаковка объявлений на Авито<small>заголовки, фото, тексты и цены</small></span><span class="dots"></span><span class="pr">6 000 ₽</span></li>
+  <li class="rv-li"><span class="what">Автоответ на заявки<small>отвечает за секунды, присылает цены, записывает клиента</small></span><span class="dots"></span><span class="pr">10 000 ₽</span></li>
+  <li class="rv-li"><span class="what">Сайт-визитка<small>работы, цены, кнопки связи, свой домен</small></span><span class="dots"></span><span class="pr">12 000 ₽</span></li>
+ </ul>
 </div></section>
 
 <section class="end"><div class="w">
- <h2>Пришлите ссылку — разбор будет завтра.</h2>
- <p>Достаточно ссылки на объявление или карточку. Остальное посмотрю сам.</p>
- <a class="b" href="https://t.me/+79117229365" target="_blank" rel="noopener">Написать в Telegram</a>
- <a class="big" href="tel:+79117229365">+7 911 722-93-65</a>
+ <h2 class="rv-up">Пришлите ссылку —<br><i>разбор будет завтра.</i></h2>
+ <p class="rv-up">Достаточно ссылки на объявление или карточку. Остальное посмотрю сам.</p>
+ <div class="rv-up">
+  <a class="b inv" href="https://t.me/+79117229365" target="_blank" rel="noopener">Написать в Telegram <span class="arr">→</span></a>
+  <a class="big" href="tel:+79117229365">+7 911 722-93-65</a>
+ </div>
 </div></section>
 </main>
 
-<footer><div class="w">«Без потерь» · Санкт-Петербург</div></footer>
+<footer><div class="w">«Без потерь» · помогаем малому бизнесу не терять заявки · Санкт-Петербург</div></footer>
 </body>
 </html>
