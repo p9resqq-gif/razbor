@@ -29,6 +29,24 @@
     items.forEach(function (el) { el.classList.add('in'); });
   }
 
+
+  // count-up numbers
+  var nums = document.querySelectorAll('.num-up');
+  if ('IntersectionObserver' in window) {
+    var nio = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        var el = e.target, to = +el.dataset.to, pre = el.dataset.pre || '', suf = el.dataset.suf || '', t0 = null;
+        nio.unobserve(el);
+        if (!to) return;
+        function f(t) { if (!t0) t0 = t; var k = Math.min(1, (t - t0) / 1400); k = 1 - Math.pow(1 - k, 3);
+          el.textContent = pre + Math.round(to * k) + suf; if (k < 1) requestAnimationFrame(f); }
+        requestAnimationFrame(f);
+      });
+    }, { threshold: 0.5 });
+    nums.forEach(function (el) { nio.observe(el); });
+  }
+
   // sticky story
   var story = document.querySelector('.story');
   var steps = story ? story.querySelectorAll('.st') : [];
